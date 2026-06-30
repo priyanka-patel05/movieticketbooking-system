@@ -1,5 +1,6 @@
 package com.example.bookmyshow.models;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,9 +10,14 @@ import java.util.List;
 
 @Getter
 @Setter
+@Entity
 public class Booking  extends BaseModel{
+    private int amount;
+    @Enumerated(value = EnumType.STRING)
     private BookingStatus bookingStaus;
+    @OneToMany
     private List <Payment> payments;
+    @ManyToOne
     private User bookedby;
     private Date bookingdate;
     private List<ShowSeat> showSeats;
