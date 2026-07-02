@@ -20,5 +20,6 @@ public class Booking  extends BaseModel{
     @ManyToOne
     private User bookedby;
     private Date bookingdate;
+    @OneToMany
     private List<ShowSeat> showSeats;
 }
