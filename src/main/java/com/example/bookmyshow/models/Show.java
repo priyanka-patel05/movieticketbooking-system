@@ -6,6 +6,7 @@ import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 @Getter
@@ -14,11 +15,14 @@ import java.util.List;
 public class Show extends BaseModel{
     @ManyToOne
     private Movie movie;
-    private Date startTime;
+
+    private LocalDateTime startTime;
     private int duration;
+
     @ManyToOne
     private Screen screen;
-    @OneToMany
+
+    @OneToMany(mappedBy = "show")
     private List<ShowSeat> showSeat;
     @OneToMany
     private List<ShowSeatType> showSeatTpe;

@@ -1,5 +1,6 @@
 package com.example.bookmyshow.service;
 
+import com.example.bookmyshow.exceptions.UserAlreadyExistsException;
 import com.example.bookmyshow.models.User;
 import com.example.bookmyshow.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,17 +14,19 @@ public class UserService {
 
     public UserRepository userRepository;
 
-    @Autowired
+
             public UserService(UserRepository userRepository){
         this.userRepository = userRepository;
             }
-    public User SignUp(
+    public User signUp(
         String email,
         String password
     ){
         Optional<User> userOptional = userRepository.findByEmail(email);
         if(userOptional.isPresent()){
-            throw new RuntimeException("User already exists");
+            //throw new RuntimeException("User already exists");
+            throw new UserAlreadyExistsException(
+                    "User already exists");
         }
         User user = new User();
         user.setEmail(email);

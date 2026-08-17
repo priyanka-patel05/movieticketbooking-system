@@ -7,6 +7,7 @@ import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 //6
@@ -16,14 +17,17 @@ import java.util.Date;
 public class Payment extends BaseModel{
     private int amount;
     private String refno;
-    private Date paymentDate;
+    private LocalDateTime paymentDate;
 
     @Enumerated(value = EnumType.STRING)
     private PaymentMode paymentMode;
+
     @Enumerated(EnumType.STRING)
     private PaymentStatus paymentStatus;
+
     @Enumerated(EnumType.STRING)
     private PaymentGateway paymentGateway;
+
     @ManyToOne
     private Booking booking;
 

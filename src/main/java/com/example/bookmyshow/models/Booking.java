@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 //2
@@ -14,12 +15,16 @@ import java.util.List;
 public class Booking  extends BaseModel{
     private int amount;
     @Enumerated(value = EnumType.STRING)
-    private BookingStatus bookingStaus;
-    @OneToMany
+    private BookingStatus bookingStatus;
+
+    @OneToMany(mappedBy = "booking")
     private List <Payment> payments;
+
     @ManyToOne
-    private User bookedby;
-    private Date bookingdate;
+    private User bookedBy;
+    private LocalDateTime bookingDate;
+
     @OneToMany
+    @JoinColumn(name = "booking_id")
     private List<ShowSeat> showSeats;
 }

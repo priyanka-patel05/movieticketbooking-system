@@ -11,13 +11,15 @@ import java.util.List;
 @Entity
 public class Screen extends BaseModel {
     private String name;
-    @OneToMany
+    @OneToMany(mappedBy = "screen")
     private List<Seat> seats;
+
       @Enumerated(EnumType.STRING)
       @ElementCollection
-    private List<Feature> feature;
+    private List<Feature> features;
+
     @ManyToOne
     private Theatre theatre;
-    int dim;
+    int dimension;
 
 }

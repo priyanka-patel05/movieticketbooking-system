@@ -15,4 +15,7 @@ public class Seat extends BaseModel {
       private int colVal;
       @ManyToOne
       private SeatType seatType;
+
+      @ManyToOne
+      private Screen screen;
 }

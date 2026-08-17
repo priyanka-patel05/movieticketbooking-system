@@ -7,6 +7,7 @@ import jakarta.persistence.Enumerated;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 //4
@@ -26,6 +27,6 @@ public class Movie extends BaseModel{
     @ElementCollection
     private List<Language>languages;
 
-    private Date releaseDate;
+    private LocalDate releaseDate;
     private double length;
 }

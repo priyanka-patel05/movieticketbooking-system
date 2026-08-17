@@ -12,25 +12,13 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @SpringBootApplication
 @EnableJpaAuditing
-public class BookMyShowApplication implements CommandLineRunner {
-	@Autowired
-	UserController userController;
+public class BookMyShowApplication {
 
-	@Override
-	public void run(String... args) throws Exception {
-		SignUpRequestDTO requestDTO = new SignUpRequestDTO();
-		requestDTO.setEmail("Hari@gmail.com");
-		requestDTO.setPassword("12345");
 
-		SignUpResponseDTO responseDTO = userController.SignUp(requestDTO);
-		System.out.println(responseDTO.getMessage());
+
+	public static void main(String[] args) {
+		SpringApplication.run(BookMyShowApplication.class, args);
 	}
 
-
-
-		public static void main(String[] args) {
-			SpringApplication.run(BookMyShowApplication.class, args);
-		}
-
-	}
+}
 

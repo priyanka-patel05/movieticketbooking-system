@@ -11,5 +11,5 @@ import lombok.Setter;
 public class ShowSeatType extends BaseModel{
     @ManyToOne
     private SeatType seatType;
-    private int Price;
+    private int price;
 }

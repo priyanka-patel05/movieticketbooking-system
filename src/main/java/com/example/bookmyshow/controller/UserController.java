@@ -9,22 +9,39 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+@RestController
+@RequestMapping("/users")
 public class UserController{
     //object form
-    private UserService userService;
+    private final UserService userService;
     //@Autowired
     //constructor
-    UserController(UserService userService){
+     public UserController(UserService userService){
+
         this.userService =userService;
     }
-    public SignUpResponseDTO SignUp(
-            SignUpRequestDTO request
+
+    @PostMapping("/signup")
+    public SignUpResponseDTO signUp(
+           @RequestBody SignUpRequestDTO request
     ) {
+
         SignUpResponseDTO response = new SignUpResponseDTO();
-        try {
-            User user = userService.SignUp(request.getEmail(),
+        User user = userService.signUp(
+                request.getEmail(),
+                request.getPassword()
+        );
+        response.setUserId(user.getId());
+        response.setStatus(ResponseStatus.SUCCESS);
+        response.setMessage("User successfully signed up");
+
+        /*try {
+            User user = userService.signUp(request.getEmail(),
                     request.getPassword());
             response.setStatus(ResponseStatus.SUCCESS);
             response.setMessage("User successfully signed up");
@@ -32,7 +49,7 @@ public class UserController{
         } catch (Exception ex) {
             response.setStatus(ResponseStatus.FAILED);
             response.setMessage(ex.getMessage());
-        }
+       */
         return response;
     }
 
